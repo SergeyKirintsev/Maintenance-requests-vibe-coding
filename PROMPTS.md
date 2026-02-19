@@ -39,6 +39,81 @@ Requirements:
 
 ---
 
+## [2026-02-19 19:04:37 +0300]
+<open_and_recently_viewed_files>
+Recently viewed files (recent at the top, oldest at the bottom):
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/App.vue (total lines: 617)
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/lib/schemas.js (total lines: 9)
+- /Users/sergejkirincev/Desktop/test-2/README.md (total lines: 246)
+- /Users/sergejkirincev/Desktop/test-2/docs/postman_collection.json (total lines: 309)
+- /Users/sergejkirincev/Desktop/test-2/docker-compose.yml (total lines: 54)
+- /Users/sergejkirincev/Desktop/test-2/scripts/smoke.sh (total lines: 74)
+- /Users/sergejkirincev/Desktop/test-2/frontend/README.md (total lines: 6)
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/lib/api.js (total lines: 28)
+- /Users/sergejkirincev/Desktop/test-2/frontend/.env.example (total lines: 2)
+- /Users/sergejkirincev/Desktop/test-2/backend/.env (total lines: 70)
+
+User currently doesn't have any open files in their IDE.
+
+Note: these files may or may not be relevant to the current conversation. Use the read file tool if you need to get the contents of some of them.
+</open_and_recently_viewed_files><user_query>
+DOM Path: div#app > div.page > div.card > form.grid > label[0] > span.required-mark
+Position: top=332px, left=41px, width=909px, height=20px
+HTML Element: <span class="required-mark" data-cursor-element-id="cursor-el-1">*</span> DOM Path: div#app > div.page > div.card > form.grid > label[0]
+Position: top=307px, left=41px, width=909px, height=89px
+HTML Element: <label data-cursor-element-id="cursor-el-17">Client Name *</label> * должна быть в одной строке с Наименованием поля.  Исправь
+</user_query>
+
+---
+
+## [2026-02-19 19:01:42 +0300]
+<open_and_recently_viewed_files>
+Recently viewed files (recent at the top, oldest at the bottom):
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/lib/schemas.js (total lines: 9)
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/App.vue (total lines: 617)
+- /Users/sergejkirincev/Desktop/test-2/README.md (total lines: 246)
+- /Users/sergejkirincev/Desktop/test-2/docs/postman_collection.json (total lines: 309)
+- /Users/sergejkirincev/Desktop/test-2/docker-compose.yml (total lines: 54)
+- /Users/sergejkirincev/Desktop/test-2/scripts/smoke.sh (total lines: 74)
+- /Users/sergejkirincev/Desktop/test-2/frontend/README.md (total lines: 6)
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/lib/api.js (total lines: 28)
+- /Users/sergejkirincev/Desktop/test-2/frontend/.env.example (total lines: 2)
+- /Users/sergejkirincev/Desktop/test-2/backend/.env (total lines: 70)
+
+Files that are currently open and visible in the user's IDE:
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/lib/schemas.js (currently focused file, cursor is on line 4, total lines: 9)
+
+Note: these files may or may not be relevant to the current conversation. Use the read file tool if you need to get the contents of some of them.
+</open_and_recently_viewed_files><user_query>
+Так же в форме создания добавь обязательным полям * красную
+</user_query>
+
+---
+
+## [2026-02-19 18:59:12 +0300]
+<open_and_recently_viewed_files>
+Recently viewed files (recent at the top, oldest at the bottom):
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/lib/schemas.js (total lines: 9)
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/App.vue (total lines: 617)
+- /Users/sergejkirincev/Desktop/test-2/README.md (total lines: 246)
+- /Users/sergejkirincev/Desktop/test-2/docs/postman_collection.json (total lines: 309)
+- /Users/sergejkirincev/Desktop/test-2/docker-compose.yml (total lines: 54)
+- /Users/sergejkirincev/Desktop/test-2/scripts/smoke.sh (total lines: 74)
+- /Users/sergejkirincev/Desktop/test-2/frontend/README.md (total lines: 6)
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/lib/api.js (total lines: 28)
+- /Users/sergejkirincev/Desktop/test-2/frontend/.env.example (total lines: 2)
+- /Users/sergejkirincev/Desktop/test-2/backend/.env (total lines: 70)
+
+Files that are currently open and visible in the user's IDE:
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/lib/schemas.js (currently focused file, cursor is on line 4, total lines: 9)
+
+Note: these files may or may not be relevant to the current conversation. Use the read file tool if you need to get the contents of some of them.
+</open_and_recently_viewed_files><user_query>
+При создании заявки отображаются ошибки валидации браузерные, а не zod. Исправь
+</user_query>
+
+---
+
 ## [2026-02-19 18:48:34 +0300]
 <user_info>
 OS Version: darwin 23.5.0

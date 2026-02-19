@@ -399,21 +399,21 @@ onMounted(async () => {
 
       <div v-if="activeTab === 'create'" class="card">
         <h2>Create Request</h2>
-        <form class="grid" @submit.prevent="createRequest">
+        <form class="grid" novalidate @submit.prevent="createRequest">
           <label>
-            Client Name
+            <span class="field-label">Client Name <span class="required-mark">*</span></span>
             <input v-model="createForm.clientName" type="text" required />
           </label>
           <label>
-            Phone
+            <span class="field-label">Phone <span class="required-mark">*</span></span>
             <input v-model="createForm.phone" type="text" required />
           </label>
           <label>
-            Address
+            <span class="field-label">Address <span class="required-mark">*</span></span>
             <input v-model="createForm.address" type="text" required />
           </label>
           <label>
-            Problem Text
+            <span class="field-label">Problem Text <span class="required-mark">*</span></span>
             <textarea v-model="createForm.problemText" rows="4" required />
           </label>
           <button :disabled="loading" type="submit">Create</button>

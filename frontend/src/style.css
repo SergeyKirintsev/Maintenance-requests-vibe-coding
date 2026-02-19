@@ -42,6 +42,16 @@ label {
   font-size: 14px;
 }
 
+.field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.required-mark {
+  color: #dc2626;
+}
+
 input,
 textarea,
 select,
