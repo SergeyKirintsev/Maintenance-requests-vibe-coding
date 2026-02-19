@@ -168,6 +168,35 @@ Seeder должен создать:
 5. По заявкам используем только смену статуса на `canceled` (без soft delete).
 6. Формат ошибок API: единый `{ code, message, details }`.
 
----
+## 11) Что уже подготовлено в репозитории
 
-Если согласуешь ответы на уточнения, следующий шаг - создать структуру проекта (Docker + Laravel + Vue) и базовые миграции/сидеры.
+- `backend/` - Laravel 12 каркас
+- `frontend/` - Vue 3 + Vite каркас
+- `docker-compose.yml` - PostgreSQL + backend + frontend
+- `docker/backend/Dockerfile` и `docker/backend/start.sh` - сборка и запуск backend
+- Миграции:
+  - `users` (добавлено поле `role`, логин по `name`)
+  - `requests`
+  - `request_events`
+- Сидеры:
+  - `UserSeeder` (1 диспетчер + 2 мастера)
+  - `RepairRequestSeeder` (тестовые заявки в разных статусах)
+- Скрипт проверки гонки:
+  - `backend/scripts/race_take.sh`
+
+## 12) Как запустить
+
+1. Убедиться, что Docker daemon запущен.
+2. Выполнить в корне проекта:
+   - `docker compose up --build`
+3. Backend API будет на:
+   - `http://localhost:8000`
+4. Frontend будет на:
+   - `http://localhost:5173`
+
+## 13) Что сделать сразу после первого запуска
+
+- Войти пользователем-диспетчером и мастерами (seeded users).
+- Проверить создание заявки и базовые переходы статусов.
+- Запустить race-check:
+  - `backend/scripts/race_take.sh <request_id> <token_1> <token_2>`

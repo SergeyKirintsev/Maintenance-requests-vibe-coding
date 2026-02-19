@@ -39,6 +39,24 @@ Requirements:
 
 ---
 
+## [2026-02-19 16:23:20 +0300]
+<open_and_recently_viewed_files>
+Recently viewed files (recent at the top, oldest at the bottom):
+- /Users/sergejkirincev/Desktop/test-2/README.md (total lines: 174)
+- /Users/sergejkirincev/Desktop/test-2/Задание.txt (total lines: 46)
+- /Users/sergejkirincev/Desktop/test-2/PROMPTS.md (total lines: 108)
+- /Users/sergejkirincev/Desktop/test-2/.cursor/rules/prompt-logging.mdc (total lines: 25)
+
+Files that are currently open and visible in the user's IDE:
+- /Users/sergejkirincev/Desktop/test-2/README.md (currently focused file, cursor is on line 1, total lines: 174)
+
+Note: these files may or may not be relevant to the current conversation. Use the read file tool if you need to get the contents of some of them.
+</open_and_recently_viewed_files><user_query>
+Сделай
+</user_query>
+
+---
+
 ## [2026-02-19 16:13:50 +0300]
 <open_and_recently_viewed_files>
 Recently viewed files (recent at the top, oldest at the bottom):

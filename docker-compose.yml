@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: repair-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: repair_service
+      POSTGRES_USER: repair_user
+      POSTGRES_PASSWORD: repair_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    container_name: repair-backend
+    depends_on:
+      - postgres
+    working_dir: /var/www/html
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: repair_service
+      DB_USERNAME: repair_user
+      DB_PASSWORD: repair_pass
+    volumes:
+      - ./backend:/var/www/html
+      - ./docker/backend/start.sh:/usr/local/bin/start.sh
+    command: ["sh", "/usr/local/bin/start.sh"]
+    ports:
+      - "8000:8000"
+
+  frontend:
+    image: node:22-alpine
+    container_name: repair-frontend
+    depends_on:
+      - backend
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    command: ["sh", "-c", "npm install && npm run dev -- --host 0.0.0.0 --port 5173"]
+    ports:
+      - "5173:5173"
+
+volumes:
+  postgres_data:
