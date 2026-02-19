@@ -445,7 +445,7 @@ onMounted(async () => {
             <tr>
               <th>ID</th>
               <th>
-                <button @click="applySort('id')">Client Name</button>
+                <button @click="applySort('client_name')">Client Name</button>
               </th>
               <th>Phone</th>
               <th>

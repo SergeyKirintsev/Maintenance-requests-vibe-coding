@@ -39,6 +39,36 @@ Requirements:
 
 ---
 
+## [2026-02-19 18:16:34 +0300]
+<open_and_recently_viewed_files>
+Recently viewed files (recent at the top, oldest at the bottom):
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/App.vue (total lines: 596)
+- /Users/sergejkirincev/Desktop/test-2/README.md (total lines: 246)
+- /Users/sergejkirincev/Desktop/test-2/docs/postman_collection.json (total lines: 309)
+- /Users/sergejkirincev/Desktop/test-2/docker-compose.yml (total lines: 54)
+- /Users/sergejkirincev/Desktop/test-2/scripts/smoke.sh (total lines: 74)
+- /Users/sergejkirincev/Desktop/test-2/frontend/README.md (total lines: 6)
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/lib/api.js (total lines: 28)
+- /Users/sergejkirincev/Desktop/test-2/frontend/.env.example (total lines: 2)
+- /Users/sergejkirincev/Desktop/test-2/backend/.env (total lines: 70)
+- /Users/sergejkirincev/Desktop/test-2/Задание.txt (total lines: 46)
+
+Files that are currently open and visible in the user's IDE:
+- /Users/sergejkirincev/Desktop/test-2/frontend/src/App.vue (currently focused file, cursor is on line 448, total lines: 596)
+
+Note: these files may or may not be relevant to the current conversation. Use the read file tool if you need to get the contents of some of them.
+</open_and_recently_viewed_files><attached_files>
+
+<code_selection path="/Users/sergejkirincev/Desktop/test-2/frontend/src/App.vue" lines="448-448">
+L448:                <button @click="applySort('id')">Client Name</button>
+</code_selection>
+
+</attached_files><user_query>
+@frontend/src/App.vue:448 Сделай сортовку согласно названию колонки
+</user_query>
+
+---
+
 ## [2026-02-19 18:13:26 +0300]
 <open_and_recently_viewed_files>
 Recently viewed files (recent at the top, oldest at the bottom):

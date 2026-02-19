@@ -32,7 +32,7 @@ class RepairRequestController extends Controller
         $validated = $request->validate([
             'status' => ['nullable', 'string', 'in:new,assigned,in_progress,done,canceled'],
             'perPage' => ['nullable', 'integer', 'min:1', 'max:100'],
-            'sortBy' => ['nullable', 'string', 'in:id,status,created_at,updated_at'],
+            'sortBy' => ['nullable', 'string', 'in:id,client_name,status,created_at,updated_at'],
             'sortDir' => ['nullable', 'string', 'in:asc,desc'],
         ]);
 
