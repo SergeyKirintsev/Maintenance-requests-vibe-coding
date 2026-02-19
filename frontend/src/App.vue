@@ -74,6 +74,10 @@ function getAssignedToLabel(item) {
   return master?.name ?? String(item.assigned_to);
 }
 
+function statusClass(status) {
+  return `status status-${status}`;
+}
+
 async function login() {
   resetMessage();
   loading.value = true;
@@ -167,6 +171,11 @@ async function loadRequests() {
 
     const { data } = await api.get("/requests", { params });
     requests.value = data.data;
+    if (canSeeDispatcher.value) {
+      requests.value.forEach((item) => {
+        selectedMaster[item.id] = item.assigned_to ?? undefined;
+      });
+    }
     if (data.meta) {
       pagination.currentPage = data.meta.currentPage;
       pagination.lastPage = data.meta.lastPage;
@@ -460,7 +469,9 @@ onMounted(async () => {
               <td>{{ item.id }}</td>
               <td>{{ item.client_name }}</td>
               <td>{{ item.phone }}</td>
-              <td>{{ item.status }}</td>
+              <td>
+                <span :class="statusClass(item.status)">{{ item.status }}</span>
+              </td>
               <td>{{ getAssignedToLabel(item) }}</td>
               <td>
                 <div class="actions">
@@ -539,7 +550,9 @@ onMounted(async () => {
               <td>{{ item.client_name }}</td>
               <td>{{ item.address }}</td>
               <td>{{ item.problem_text }}</td>
-              <td>{{ item.status }}</td>
+              <td>
+                <span :class="statusClass(item.status)">{{ item.status }}</span>
+              </td>
               <td class="actions">
                 <button :disabled="item.status !== 'assigned'" @click="takeRequest(item.id)">
                   Take
