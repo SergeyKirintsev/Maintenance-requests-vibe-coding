@@ -350,7 +350,6 @@ onMounted(async () => {
         </label>
         <button :disabled="loading" type="submit">Login</button>
       </form>
-      <p class="hint">Seed users: dispatcher1 / master1 / master2, password: password</p>
     </div>
 
     <template v-else>
