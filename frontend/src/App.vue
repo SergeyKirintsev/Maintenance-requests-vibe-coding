@@ -553,16 +553,24 @@ onMounted(async () => {
               <td>
                 <span :class="statusClass(item.status)">{{ item.status }}</span>
               </td>
-              <td class="actions">
-                <button :disabled="item.status !== 'assigned'" @click="takeRequest(item.id)">
-                  Take
-                </button>
-                <button :disabled="item.status !== 'in_progress'" @click="completeRequest(item.id)">
-                  Complete
-                </button>
-                <button @click="toggleEvents(item.id)">
-                  {{ eventsByRequest[item.id] ? "Hide events" : "Show events" }}
-                </button>
+              <td>
+                <div class="actions">
+                  <button :disabled="item.status !== 'assigned'" @click="takeRequest(item.id)">
+                    Take
+                  </button>
+                  <button :disabled="item.status !== 'in_progress'" @click="completeRequest(item.id)">
+                    Complete
+                  </button>
+                  <button @click="toggleEvents(item.id)">
+                    {{ eventsByRequest[item.id] ? "Hide events" : "Show events" }}
+                  </button>
+                </div>
+                <div v-if="eventsLoading[item.id]" class="hint">Loading events...</div>
+                <ul v-if="eventsByRequest[item.id]" class="events">
+                  <li v-for="event in eventsByRequest[item.id]" :key="event.id">
+                    {{ event.event_type }}: {{ event.from_status ?? "-" }} -> {{ event.to_status ?? "-" }}
+                  </li>
+                </ul>
               </td>
             </tr>
           </tbody>
