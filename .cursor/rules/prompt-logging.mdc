@@ -1,0 +1,24 @@
+---
+description: Log every user request to PROMPTS.md with timestamp
+alwaysApply: true
+---
+
+# Prompt Logging
+
+For every user message in chat, append a new entry to `PROMPTS.md` in the workspace root.
+
+Requirements:
+- Append only; never overwrite existing entries.
+- Include local date and time in format `YYYY-MM-DD HH:mm:ss Z`.
+- Store the full user request text without shortening.
+- Preserve original line breaks for multi-line requests.
+- Use this format:
+
+```md
+## [YYYY-MM-DD HH:mm:ss Z]
+<full user request text>
+
+---
+```
+
+If the environment is read-only or tool mode forbids file writes, mention the limitation and provide the exact entry content in the response.
