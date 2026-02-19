@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('event_type');
             $table->string('from_status')->nullable();
             $table->string('to_status')->nullable();
-            $table->jsonb('payload')->nullable();
+            $table->json('payload')->nullable();
             $table->timestamp('created_at')->useCurrent();
 
             $table->index(['request_id', 'created_at']);

@@ -1,0 +1,72 @@
+@baseUrl = http://localhost:8000/api
+@dispatcherName = dispatcher1
+@masterName = master1
+@password = password
+
+### Login dispatcher
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "{{dispatcherName}}",
+  "password": "{{password}}"
+}
+
+### Login master
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "{{masterName}}",
+  "password": "{{password}}"
+}
+
+### Create request (replace token)
+POST {{baseUrl}}/requests
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{dispatcherToken}}
+
+{
+  "clientName": "Проверка",
+  "phone": "+79991112233",
+  "address": "ул. Тестовая, 1",
+  "problemText": "Проверочный кейс"
+}
+
+### Get requests (dispatcher)
+GET {{baseUrl}}/requests
+Accept: application/json
+Authorization: Bearer {{dispatcherToken}}
+
+### Get masters list
+GET {{baseUrl}}/masters
+Accept: application/json
+Authorization: Bearer {{dispatcherToken}}
+
+### Assign master to request
+PATCH {{baseUrl}}/requests/1/assign
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{dispatcherToken}}
+
+{
+  "assignedTo": 2
+}
+
+### Master takes assigned request
+PATCH {{baseUrl}}/requests/1/take
+Accept: application/json
+Authorization: Bearer {{masterToken}}
+
+### Complete request
+PATCH {{baseUrl}}/requests/1/complete
+Accept: application/json
+Authorization: Bearer {{masterToken}}
+
+### Request events
+GET {{baseUrl}}/requests/1/events
+Accept: application/json
+Authorization: Bearer {{dispatcherToken}}

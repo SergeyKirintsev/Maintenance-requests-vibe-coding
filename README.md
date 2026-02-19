@@ -200,3 +200,21 @@ Seeder должен создать:
 - Проверить создание заявки и базовые переходы статусов.
 - Запустить race-check:
   - `backend/scripts/race_take.sh <request_id> <token_1> <token_2>`
+
+## 14) Seeded пользователи
+
+- Диспетчер: `dispatcher1` / `password`
+- Мастер 1: `master1` / `password`
+- Мастер 2: `master2` / `password`
+
+## 15) Готовая документация запросов
+
+- HTTP-коллекция для ручной проверки API:
+  - `docs/api.http`
+
+## 16) Автотесты
+
+- Запуск backend тестов:
+  - `docker compose exec backend php artisan test --env=testing`
+- Тесты используют отдельную БД:
+  - `backend/.env.testing` + `backend/database/testing.sqlite`

@@ -11,6 +11,21 @@ use Illuminate\Http\Request;
 
 class RepairRequestController extends Controller
 {
+    public function masters(Request $request): JsonResponse
+    {
+        if ($request->user()->role !== 'dispatcher') {
+            return $this->error('FORBIDDEN', 'Dispatcher role required.', 403);
+        }
+
+        return response()->json([
+            'data' => User::query()
+                ->where('role', 'master')
+                ->select(['id', 'name'])
+                ->orderBy('id')
+                ->get(),
+        ]);
+    }
+
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();

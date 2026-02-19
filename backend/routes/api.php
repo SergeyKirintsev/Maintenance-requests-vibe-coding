@@ -14,6 +14,7 @@ Route::prefix('auth')->group(function (): void {
 });
 
 Route::middleware('auth:api')->group(function (): void {
+    Route::get('masters', [RepairRequestController::class, 'masters']);
     Route::post('requests', [RepairRequestController::class, 'store']);
     Route::get('requests', [RepairRequestController::class, 'index']);
     Route::patch('requests/{requestModel}/assign', [RepairRequestController::class, 'assign']);
