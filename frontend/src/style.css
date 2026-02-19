@@ -91,10 +91,24 @@ td {
   font-size: 14px;
 }
 
+th button {
+  border: none;
+  padding: 0;
+  background: transparent;
+  font-weight: 600;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.pagination {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .events {

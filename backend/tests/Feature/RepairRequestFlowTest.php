@@ -115,6 +115,39 @@ class RepairRequestFlowTest extends TestCase
         $this->assertSame([200, 409], $statuses);
     }
 
+    public function test_requests_index_returns_pagination_meta(): void
+    {
+        $dispatcher = User::factory()->create([
+            'name' => 'dispatcher_pagination',
+            'role' => 'dispatcher',
+            'email' => 'dispatcher_pagination@example.com',
+        ]);
+
+        RepairRequest::query()->create([
+            'client_name' => 'Client A',
+            'phone' => '+79990004444',
+            'address' => 'Street 40',
+            'problem_text' => 'Problem A',
+            'status' => 'new',
+        ]);
+        RepairRequest::query()->create([
+            'client_name' => 'Client B',
+            'phone' => '+79990005555',
+            'address' => 'Street 50',
+            'problem_text' => 'Problem B',
+            'status' => 'assigned',
+        ]);
+
+        $response = $this->withHeaders($this->authHeaders($dispatcher))
+            ->getJson('/api/requests?page=1&perPage=1&sortBy=id&sortDir=asc');
+
+        $response->assertOk()
+            ->assertJsonPath('meta.currentPage', 1)
+            ->assertJsonPath('meta.perPage', 1)
+            ->assertJsonPath('meta.sortBy', 'id')
+            ->assertJsonPath('meta.sortDir', 'asc');
+    }
+
     private function authHeaders(User $user): array
     {
         $token = auth('api')->login($user);

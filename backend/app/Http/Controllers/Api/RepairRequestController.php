@@ -29,9 +29,21 @@ class RepairRequestController extends Controller
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();
-        $status = $request->query('status');
+        $validated = $request->validate([
+            'status' => ['nullable', 'string', 'in:new,assigned,in_progress,done,canceled'],
+            'perPage' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'sortBy' => ['nullable', 'string', 'in:id,status,created_at,updated_at'],
+            'sortDir' => ['nullable', 'string', 'in:asc,desc'],
+        ]);
 
-        $query = RepairRequest::query()->latest('id');
+        $status = $validated['status'] ?? null;
+        $perPage = (int) ($validated['perPage'] ?? 10);
+        $sortBy = $validated['sortBy'] ?? 'id';
+        $sortDir = $validated['sortDir'] ?? 'desc';
+
+        $query = RepairRequest::query()
+            ->with('assignedMaster:id,name')
+            ->orderBy($sortBy, $sortDir);
 
         if ($user->role === 'master') {
             $query->where('assigned_to', $user->id);
@@ -41,8 +53,18 @@ class RepairRequestController extends Controller
             $query->where('status', $status);
         }
 
+        $paginated = $query->paginate($perPage)->appends($request->query());
+
         return response()->json([
-            'data' => $query->get(),
+            'data' => $paginated->items(),
+            'meta' => [
+                'currentPage' => $paginated->currentPage(),
+                'lastPage' => $paginated->lastPage(),
+                'perPage' => $paginated->perPage(),
+                'total' => $paginated->total(),
+                'sortBy' => $sortBy,
+                'sortDir' => $sortDir,
+            ],
         ]);
     }
 

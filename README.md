@@ -211,6 +211,8 @@ Seeder должен создать:
 
 - HTTP-коллекция для ручной проверки API:
   - `docs/api.http`
+- Postman коллекция:
+  - `docs/postman_collection.json`
 
 ## 16) Автотесты
 
@@ -218,3 +220,26 @@ Seeder должен создать:
   - `docker compose exec backend php artisan test --env=testing`
 - Тесты используют отдельную БД:
   - `backend/.env.testing` + `backend/database/testing.sqlite`
+
+## 17) Smoke-проверка (быстрый e2e сценарий)
+
+- Скрипт:
+  - `scripts/smoke.sh`
+- Запуск:
+  - `./scripts/smoke.sh`
+- Что проверяет:
+  - login dispatcher/master
+  - create -> assign -> take -> complete
+  - загрузку событий по заявке
+
+## 18) Пагинация и сортировка списка заявок
+
+- Endpoint `GET /api/requests` поддерживает:
+  - `page` (default `1`)
+  - `perPage` (default `10`, max `100`)
+  - `status` (`new|assigned|in_progress|done|canceled`)
+  - `sortBy` (`id|status|created_at|updated_at`)
+  - `sortDir` (`asc|desc`)
+- В ответе возвращается:
+  - `data` (массив заявок)
+  - `meta` (`currentPage`, `lastPage`, `perPage`, `total`, `sortBy`, `sortDir`)

@@ -32,6 +32,17 @@ const masters = ref([]);
 const selectedMaster = reactive({});
 const eventsByRequest = reactive({});
 const eventsLoading = reactive({});
+const historyRequestId = ref("");
+const historyEvents = ref([]);
+const historyLoading = ref(false);
+const pagination = reactive({
+  currentPage: 1,
+  lastPage: 1,
+  perPage: 10,
+  total: 0,
+});
+const sortBy = ref("id");
+const sortDir = ref("desc");
 
 const canSeeDispatcher = computed(() => user.value?.role === "dispatcher");
 const canSeeMaster = computed(() => user.value?.role === "master");
@@ -48,6 +59,19 @@ function getApiError(error) {
     error?.message ??
     "Unexpected error"
   );
+}
+
+function getAssignedToLabel(item) {
+  if (item.assigned_master?.name) {
+    return item.assigned_master.name;
+  }
+
+  if (!item.assigned_to) {
+    return "-";
+  }
+
+  const master = masters.value.find((candidate) => candidate.id === item.assigned_to);
+  return master?.name ?? String(item.assigned_to);
 }
 
 async function login() {
@@ -84,7 +108,10 @@ async function restoreSession() {
     const { data } = await api.get("/auth/me");
     user.value = data.user;
     if (data.user.role === "dispatcher") {
+      activeTab.value = "dispatcher";
       await loadMasters();
+    } else {
+      activeTab.value = "master";
     }
     await loadRequests();
   } catch {
@@ -107,6 +134,8 @@ async function logout() {
   token.value = null;
   user.value = null;
   requests.value = [];
+  historyEvents.value = [];
+  historyRequestId.value = "";
   masters.value = [];
   Object.keys(eventsByRequest).forEach((key) => delete eventsByRequest[key]);
 }
@@ -131,8 +160,19 @@ async function loadRequests() {
     if (filterStatus.value) {
       params.status = filterStatus.value;
     }
+    params.page = pagination.currentPage;
+    params.perPage = pagination.perPage;
+    params.sortBy = sortBy.value;
+    params.sortDir = sortDir.value;
+
     const { data } = await api.get("/requests", { params });
     requests.value = data.data;
+    if (data.meta) {
+      pagination.currentPage = data.meta.currentPage;
+      pagination.lastPage = data.meta.lastPage;
+      pagination.perPage = data.meta.perPage;
+      pagination.total = data.meta.total;
+    }
   } catch (error) {
     errorMessage.value = getApiError(error);
   } finally {
@@ -156,6 +196,7 @@ async function createRequest() {
     createForm.phone = "";
     createForm.address = "";
     createForm.problemText = "";
+    pagination.currentPage = 1;
     await loadRequests();
   } catch (error) {
     errorMessage.value = getApiError(error);
@@ -242,6 +283,42 @@ async function toggleEvents(requestId) {
   }
 }
 
+async function loadHistory() {
+  resetMessage();
+  if (!historyRequestId.value) {
+    errorMessage.value = "Select request id";
+    return;
+  }
+  historyLoading.value = true;
+  try {
+    const { data } = await api.get(`/requests/${historyRequestId.value}/events`);
+    historyEvents.value = data.data;
+  } catch (error) {
+    errorMessage.value = getApiError(error);
+  } finally {
+    historyLoading.value = false;
+  }
+}
+
+function setPage(page) {
+  if (page < 1 || page > pagination.lastPage || page === pagination.currentPage) {
+    return;
+  }
+  pagination.currentPage = page;
+  loadRequests();
+}
+
+function applySort(nextSortBy) {
+  if (sortBy.value === nextSortBy) {
+    sortDir.value = sortDir.value === "asc" ? "desc" : "asc";
+  } else {
+    sortBy.value = nextSortBy;
+    sortDir.value = "desc";
+  }
+  pagination.currentPage = 1;
+  loadRequests();
+}
+
 onMounted(async () => {
   await restoreSession();
 });
@@ -300,6 +377,15 @@ onMounted(async () => {
         >
           Master Panel
         </button>
+        <button
+          :class="{ active: activeTab === 'history' }"
+          @click="
+            activeTab = 'history';
+            historyEvents.value = [];
+          "
+        >
+          Request History
+        </button>
       </div>
 
       <div v-if="activeTab === 'create'" class="card">
@@ -337,6 +423,20 @@ onMounted(async () => {
               </option>
             </select>
           </label>
+          <label>
+            Per page
+            <select
+              v-model.number="pagination.perPage"
+              @change="
+                pagination.currentPage = 1;
+                loadRequests();
+              "
+            >
+              <option :value="5">5</option>
+              <option :value="10">10</option>
+              <option :value="20">20</option>
+            </select>
+          </label>
           <button :disabled="loading" @click="loadRequests">Refresh</button>
         </div>
 
@@ -344,9 +444,13 @@ onMounted(async () => {
           <thead>
             <tr>
               <th>ID</th>
-              <th>Client</th>
+              <th>
+                <button @click="applySort('id')">Client Name</button>
+              </th>
               <th>Phone</th>
-              <th>Status</th>
+              <th>
+                <button @click="applySort('status')">Status</button>
+              </th>
               <th>Assigned To</th>
               <th>Actions</th>
             </tr>
@@ -357,7 +461,7 @@ onMounted(async () => {
               <td>{{ item.client_name }}</td>
               <td>{{ item.phone }}</td>
               <td>{{ item.status }}</td>
-              <td>{{ item.assigned_to ?? "-" }}</td>
+              <td>{{ getAssignedToLabel(item) }}</td>
               <td>
                 <div class="actions">
                   <select v-model="selectedMaster[item.id]">
@@ -382,11 +486,42 @@ onMounted(async () => {
             </tr>
           </tbody>
         </table>
+        <div class="pagination">
+          <button :disabled="pagination.currentPage <= 1" @click="setPage(pagination.currentPage - 1)">
+            Prev
+          </button>
+          <span>
+            Page {{ pagination.currentPage }} / {{ pagination.lastPage }} (total {{ pagination.total }})
+          </span>
+          <button
+            :disabled="pagination.currentPage >= pagination.lastPage"
+            @click="setPage(pagination.currentPage + 1)"
+          >
+            Next
+          </button>
+        </div>
       </div>
 
       <div v-if="activeTab === 'master'" class="card">
         <h2>Master Panel</h2>
-        <button :disabled="loading" @click="loadRequests">Refresh</button>
+        <div class="row">
+          <label>
+            Filter status
+            <select
+              v-model="filterStatus"
+              @change="
+                pagination.currentPage = 1;
+                loadRequests();
+              "
+            >
+              <option value="">All</option>
+              <option v-for="status in statuses" :key="status" :value="status">
+                {{ status }}
+              </option>
+            </select>
+          </label>
+          <button :disabled="loading" @click="loadRequests">Refresh</button>
+        </div>
         <table>
           <thead>
             <tr>
@@ -419,6 +554,38 @@ onMounted(async () => {
             </tr>
           </tbody>
         </table>
+        <div class="pagination">
+          <button :disabled="pagination.currentPage <= 1" @click="setPage(pagination.currentPage - 1)">
+            Prev
+          </button>
+          <span>
+            Page {{ pagination.currentPage }} / {{ pagination.lastPage }} (total {{ pagination.total }})
+          </span>
+          <button
+            :disabled="pagination.currentPage >= pagination.lastPage"
+            @click="setPage(pagination.currentPage + 1)"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+
+      <div v-if="activeTab === 'history'" class="card">
+        <h2>Request History</h2>
+        <div class="row">
+          <label>
+            Request ID
+            <input v-model="historyRequestId" type="number" min="1" />
+          </label>
+          <button :disabled="historyLoading" @click="loadHistory">Load events</button>
+        </div>
+        <ul class="events" v-if="historyEvents.length > 0">
+          <li v-for="event in historyEvents" :key="event.id">
+            #{{ event.id }} | {{ event.event_type }} | {{ event.from_status ?? "-" }} ->
+            {{ event.to_status ?? "-" }} | actor: {{ event.actor_user_id ?? "-" }}
+          </li>
+        </ul>
+        <p v-else class="hint">No history loaded yet.</p>
       </div>
     </template>
 

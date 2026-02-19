@@ -37,7 +37,7 @@ Authorization: Bearer {{dispatcherToken}}
 }
 
 ### Get requests (dispatcher)
-GET {{baseUrl}}/requests
+GET {{baseUrl}}/requests?page=1&perPage=10&sortBy=id&sortDir=desc
 Accept: application/json
 Authorization: Bearer {{dispatcherToken}}
 
